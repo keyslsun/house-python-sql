@@ -1,5 +1,82 @@
 {% extends "layout.html" %}
 {% block body %}
+<!-- 添加现代CSS变量和优化布局 -->
+<style>
+  :root {
+    --primary: #3498db;
+    --secondary: #2c3e50;
+    --accent: #e74c3c;
+    --light: #f8f9fa;
+    --border: #eaeaea;
+  }
+  
+  .detail-body {
+    padding: 2rem 0;
+  }
+  
+  /* 优化信息卡片 */
+  .attribute-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+  }
+  
+  .attribute-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--secondary);
+  }
+  
+  /* 优化设施图标 */
+  .facility-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light);
+    border-radius: 8px;
+    margin-right: 10px;
+    color: var(--primary);
+    font-size: 1.2rem;
+  }
+  
+  /* 优化价格显示 */
+  .price-tag {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 1rem 0;
+  }
+  
+  /* 优化收藏按钮 */
+  .collection-btn {
+    border: none;
+    background: transparent;
+    color: #ccc;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+  }
+  
+  .collection-btn.active, .collection-btn:hover {
+    color: var(--accent);
+    transform: scale(1.1);
+  }
+  
+  /* 图表容器优化 */
+  .chart-container {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    height: 300px;
+  }
+</style>
 <link rel="stylesheet" href="/static/house/css/detail.css">
 <!-- 图表统坟插件 -->
 <script src="/static/vendor/echarts-stat/ecStat.min.js"></script>
@@ -310,6 +387,19 @@
 <!-- 线性回归点状图 -->
 <script src="/static/house/js/show_f_line_data.js"></script>
 <script>
+    // 添加设施图标映射
+const facility_icons = {
+    '冰箱': 'snowflake-o',
+    '洗衣机': 'refresh',
+    '电视': 'television',
+    '空调': 'thermometer-three-quarters',
+    '暖气': 'fire',
+    '热水器': 'tint',
+    '天然气': 'fire-extinguisher',
+    '床': 'bed',
+    'Wi-Fi': 'wifi',
+    '电梯': 'arrow-up'
+};
     $(document).ready(function () {
         // 户型占比 饼图
         $.ajax({

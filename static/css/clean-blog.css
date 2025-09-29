@@ -3,11 +3,64 @@
  * Copyright 2013-2019 Start Bootstrap
  * Licensed under MIT (https://github.com/BlackrockDigital/startbootstrap-clean-blog/blob/master/LICENSE)
  */
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2c3e50;
+  --accent-color: #e74c3c;
+  --light-bg: #f8f9fa;
+  --text-color: #2c3e50;
+  --text-light: #7f8c8d;
+}
 
 body {
-  font-size: 20px;
-  color: #212529;
-  font-family: 'Lora', 'Times New Roman', serif;
+  color: var(--text-color);
+  font-family: 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* 优化页眉样式 */
+header.masthead {
+  background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+}
+
+.site-heading h1 {
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* 优化卡片样式 */
+.course {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  border: none;
+}
+.course:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* 优化价格显示 */
+.price {
+  color: var(--accent-color);
+  font-weight: 700;
+  font-size: 1.2em;
+}
+
+/* 优化导航标签 */
+.nav-tabs {
+  border-bottom: 2px solid #eee;
+}
+.nav-tabs > li > a {
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--text-light);
+  font-weight: 500;
+}
+.nav-tabs > li.active > a {
+  border-bottom: 3px solid var(--primary-color);
+  color: var(--primary-color);
+  background: transparent;
 }
 
 p {
